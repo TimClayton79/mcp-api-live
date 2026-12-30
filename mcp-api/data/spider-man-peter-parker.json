@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schemas/character.schema.json",
+  "id": "cp01-spider-man",
+  "slug": "spider-man-peter-parker",
+  "name": "Spider-Man",
+  "alter_ego": "Peter Parker",
+  "threat": 4,
+  "base_size": 35,
+  "affiliations": ["defenders", "web-warriors"],
+  "box_code": "CP01",
+  "status": "standard",
+  "healthy": {
+    "stamina": 5,
+    "speed": "L",
+    "size": 2,
+    "defenses": {
+      "physical": 4,
+      "energy": 3,
+      "mystic": 3
+    },
+    "attacks": [
+      {
+        "name": "Strike",
+        "type": "physical",
+        "range": "2",
+        "strength": 5,
+        "cost": 0,
+        "text": "After this attack is resolved, this character gains Power equal to the damage dealt."
+      },
+      {
+        "name": "Impact Webbing",
+        "type": "physical",
+        "range": "4",
+        "strength": 4,
+        "cost": 0,
+        "text": "After this attack is resolved, this character gains 1 Power. Wild Push: If the target character is Size 2 or less, before damage is dealt this character may push it away Short."
+      },
+      {
+        "name": "Taser Webs",
+        "type": "energy",
+        "range": "3",
+        "strength": 6,
+        "cost": 2,
+        "text": "If this attack deals 1 damage or more, after it is resolved the target character gains the Stun special condition."
+      }
+    ],
+    "superpowers": [
+      {
+        "name": "Web Line",
+        "type": "active",
+        "cost": 2,
+        "text": "Push an enemy character within Range 4 toward this character Short. A character can be pushed by this superpower only once per turn."
+      },
+      {
+        "name": "Web-a-Pult",
+        "type": "active",
+        "cost": 3,
+        "text": "Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and throw it Short. This superpower can be used only once per turn."
+      },
+      {
+        "name": "Spider-Sense",
+        "type": "innate",
+        "cost": null,
+        "text": "When this character is defending against a Physical or Energy attack or making a dodge roll, it may reroll two of its defense or dodge dice."
+      },
+      {
+        "name": "Wall Crawler",
+        "type": "innate",
+        "cost": null,
+        "text": "When placing the movement tool during an advance, this character counts as Size 5."
+      }
+    ]
+  },
+  "injured": {
+    "stamina": 5,
+    "speed": "L",
+    "size": 2,
+    "defenses": {
+      "physical": 4,
+      "energy": 3,
+      "mystic": 3
+    },
+    "attacks": [
+      {
+        "name": "Strike",
+        "type": "physical",
+        "range": "2",
+        "strength": 5,
+        "cost": 0,
+        "text": "After this attack is resolved, this character gains Power equal to the damage dealt."
+      },
+      {
+        "name": "Impact Webbing",
+        "type": "physical",
+        "range": "4",
+        "strength": 4,
+        "cost": 0,
+        "text": "After this attack is resolved, this character gains 1 Power. Wild Push: If the target character is Size 2 or less, before damage is dealt this character may push it away Short."
+      },
+      {
+        "name": "Taser Webs",
+        "type": "energy",
+        "range": "3",
+        "strength": 6,
+        "cost": 2,
+        "text": "If this attack deals 1 damage or more, after it is resolved the target character gains the Stun special condition."
+      }
+    ],
+    "superpowers": [
+      {
+        "name": "Web Line",
+        "type": "active",
+        "cost": 2,
+        "text": "Push an enemy character within Range 4 toward this character Short. A character can be pushed by this superpower only once per turn."
+      },
+      {
+        "name": "Web-a-Pult",
+        "type": "active",
+        "cost": 3,
+        "text": "Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and throw it Short. This superpower can be used only once per turn."
+      },
+      {
+        "name": "Spider-Sense",
+        "type": "innate",
+        "cost": null,
+        "text": "When this character is defending against a Physical or Energy attack or making a dodge roll, it may reroll two of its defense or dodge dice."
+      },
+      {
+        "name": "Wall Crawler",
+        "type": "innate",
+        "cost": null,
+        "text": "When placing the movement tool during an advance, this character counts as Size 5."
+      }
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP API Tester</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --injured: #f43f5e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    h1 { margin: 0; font-size: 1.25rem; }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--panel);
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    input, select, button {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    input { flex: 1; min-width: 180px; }
+
+    button {
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    button:hover { border-color: var(--accent); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .card:hover, .card.active {
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .card-title { font-weight: 700; font-size: 1.05rem; }
+    .threat {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+
+    .detail {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+    }
+
+    .detail.injured-side { border-color: var(--injured); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .stat-value { font-size: 1.1rem; font-weight: 700; }
+
+    .toggle-row {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .toggle-row button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toggle-row button.active.injured-btn {
+      border-color: var(--injured);
+      color: var(--injured);
+    }
+
+    .item {
+      border-top: 1px solid var(--border);
+      padding: 0.6rem 0;
+      font-size: 0.9rem;
+    }
+
+    .error {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid var(--injured);
+      color: #fecdd3;
+      padding: 0.75rem 1rem;
+      border-radius: 0.375rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Marvel: Crisis Protocol — Static API Tester</h1>
+    <div id="meta" class="meta">Loading metadata...</div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Filter characters">
+      <input id="search" type="search" placeholder="Search name or alter ego..." />
+      <select id="affiliation">
+        <option value="">All Affiliations</option>
+      </select>
+      <select id="threat">
+        <option value="">All Threats</option>
+        <option value="2">Threat 2</option>
+        <option value="3">Threat 3</option>
+        <option value="4">Threat 4</option>
+        <option value="5">Threat 5</option>
+        <option value="6">Threat 6</option>
+      </select>
+      <button id="reset" type="button">Reset</button>
+    </section>
+
+    <div id="error-box"></div>
+
+    <div class="layout">
+      <section aria-label="Character results">
+        <div id="results" class="grid"></div>
+      </section>
+
+      <aside id="detail" class="detail">
+        <p class="sub">Select a character to fetch its full JSON file and inspect both Healthy and Injured sides.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      characters: [],
+      affiliations: [],
+      selectedCharacter: null,
+      side: "healthy"
+    };
+
+    const metaEl = document.getElementById("meta");
+    const resultsEl = document.getElementById("results");
+    const detailEl = document.getElementById("detail");
+    const errorEl = document.getElementById("error-box");
+    const searchEl = document.getElementById("search");
+    const affiliationEl = document.getElementById("affiliation");
+    const threatEl = document.getElementById("threat");
+    const resetEl = document.getElementById("reset");
+
+    function showError(message) {
+      errorEl.innerHTML = `<div class="error">${message}</div>`;
+    }
+
+    async function init() {
+      try {
+        const [metaRes, indexRes] = await Promise.all([
+          fetch("./data/meta.json"),
+          fetch("./data/index.json")
+        ]);
+
+        if (!metaRes.ok || !indexRes.ok) {
+          throw new Error("Could not load /data/meta.json or /data/index.json.");
+        }
+
+        const meta = await metaRes.json();
+        const index = await indexRes.json();
+
+        state.characters = index.characters || [];
+        state.affiliations = index.affiliations || [];
+
+        metaEl.textContent = `v${meta.api_version} • ${meta.counts.characters} characters • Updated ${meta.last_updated}`;
+
+        for (const aff of state.affiliations) {
+          const opt = document.createElement("option");
+          opt.value = aff.slug;
+          opt.textContent = aff.name;
+          affiliationEl.appendChild(opt);
+        }
+
+        renderList();
+      } catch (err) {
+        showError(
+          `${err.message} Make sure you are serving this folder over HTTP (for example with VS Code Live Server or "python -m http.server 8000"), not opening the HTML file directly.`
+        );
+      }
+    }
+
+    function getFilteredCharacters() {
+      const q = searchEl.value.trim().toLowerCase();
+      const aff = affiliationEl.value;
+      const threat = threatEl.value;
+
+      return state.characters.filter((c) => {
+        const matchesQuery =
+          !q ||
+          c.name.toLowerCase().includes(q) ||
+          c.alter_ego.toLowerCase().includes(q);
+        const matchesAff = !aff || c.affiliations.includes(aff);
+        const matchesThreat = !threat || String(c.threat) === threat;
+        return matchesQuery && matchesAff && matchesThreat;
+      });
+    }
+
+    function renderList() {
+      const filtered = getFilteredCharacters();
+      resultsEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        resultsEl.innerHTML = `<p class="sub">No characters match the current filters.</p>`;
+        return;
+      }
+
+      for (const c of filtered) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card" + (state.selectedCharacter?.slug === c.slug ? " active" : "");
+        btn.innerHTML = `
+          <div class="card-top">
+            <span class="card-title">${c.name}</span>
+            <span class="threat">T${c.threat}</span>
+          </div>
+          <div class="sub">${c.alter_ego} • ${c.affiliations.join(", ")}</div>
+        `;
+        btn.addEventListener("click", () => loadCharacter(c.url));
+        resultsEl.appendChild(btn);
+      }
+    }
+
+    async function loadCharacter(url) {
+      errorEl.innerHTML = "";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Failed to fetch ${url} (${res.status})`);
+        state.selectedCharacter = await res.json();
+        state.side = "healthy";
+        renderList();
+        renderDetail();
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    function renderDetail() {
+      const c = state.selectedCharacter;
+      if (!c) return;
+
+      const s = c[state.side];
+      detailEl.className = "detail" + (state.side === "injured" ? " injured-side" : "");
+
+      const attacksHtml = s.attacks
+        .map(
+          (a) => `
+          <div class="item">
+            <strong>${a.name}</strong> (${a.type}, R${a.range}, S${a.strength}, Cost ${a.cost})
+            <div class="sub">${a.text}</div>
+          </div>`
+        )
+        .join("");
+
+      const powersHtml = s.superpowers
+        .map(
+          (p) => `
+          <div class="item">
+            <strong>${p.name}</strong> (${p.type}${p.cost !== null ? `, Cost ${p.cost}` : ""})
+            <div class="sub">${p.text}</div>
+          </div>`
+        )
+        .join("");
+
+      detailEl.innerHTML = `
+        <div class="card-top">
+          <h2 style="margin:0;">${c.name}</h2>
+          <span class="threat">Threat ${c.threat}</span>
+        </div>
+        <div class="sub">${c.alter_ego} • Box ${c.box_code || "n/a"} • Base ${c.base_size}mm</div>
+
+        <div class="toggle-row">
+          <button type="button" id="btn-healthy" class="${state.side === "healthy" ? "active" : ""}">Healthy</button>
+          <button type="button" id="btn-injured" class="injured-btn ${state.side === "injured" ? "active" : ""}">Injured</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box"><div class="stat-label">Stamina</div><div class="stat-value">${s.stamina}</div></div>
+          <div class="stat-box"><div class="stat-label">Speed</div><div class="stat-value">${s.speed}</div></div>
+          <div class="stat-box"><div class="stat-label">Size</div><div class="stat-value">${s.size}</div></div>
+          <div class="stat-box"><div class="stat-label">Phys Def</div><div class="stat-value">${s.defenses.physical}</div></div>
+          <div class="stat-box"><div class="stat-label">Energy Def</div><div class="stat-value">${s.defenses.energy}</div></div>
+          <div class="stat-box"><div class="stat-label">Mystic Def</div><div class="stat-value">${s.defenses.mystic}</div></div>
+        </div>
+
+        <h3>Attacks</h3>
+        ${attacksHtml}
+
+        <h3>Superpowers</h3>
+        ${powersHtml}
+      `;
+
+      document.getElementById("btn-healthy").addEventListener("click", () => {
+        state.side = "healthy";
+        renderDetail();
+      });
+      document.getElementById("btn-injured").addEventListener("click", () => {
+        state.side = "injured";
+        renderDetail();
+      });
+    }
+
+    searchEl.addEventListener("input", renderList);
+    affiliationEl.addEventListener("change", renderList);
+    threatEl.addEventListener("change", renderList);
+    resetEl.addEventListener("click", () => {
+      searchEl.value = "";
+      affiliationEl.value = "";
+      threatEl.value = "";
+      renderList();
+    });
+
+    init();
+  </script>
+</body>
+</html>

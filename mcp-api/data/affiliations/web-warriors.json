@@ -1,0 +1,17 @@
+{
+  "id": "web-warriors",
+  "slug": "web-warriors",
+  "name": "Web Warriors",
+  "leaders": ["spider-man-miles-morales"],
+  "leadership_rules": [
+    {
+      "leader_slug": "spider-man-miles-morales",
+      "name": "Great Responsibility",
+      "text": "Allied characters may reroll one defense die. Additionally, they may modify and reroll fail results while they are holding or contesting an objective token."
+    }
+  ],
+  "members": [
+    "spider-man-peter-parker",
+    "spider-man-miles-morales"
+  ]
+}

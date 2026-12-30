@@ -1,0 +1,11 @@
+{
+  "api_version": "1.0.0",
+  "game": "Marvel: Crisis Protocol",
+  "last_updated": "2026-12-30",
+  "counts": {
+    "characters": 1,
+    "affiliations": 1,
+    "tactics": 0,
+    "crises": 0
+  }
+}

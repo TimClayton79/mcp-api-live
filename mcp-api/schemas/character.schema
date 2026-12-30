@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP Character",
+  "type": "object",
+  "required": ["id", "slug", "name", "alter_ego", "threat", "base_size", "affiliations", "status", "healthy", "injured"],
+  "properties": {
+    "id": { "type": "string" },
+    "slug": { "type": "string" },
+    "name": { "type": "string" },
+    "alter_ego": { "type": "string" },
+    "threat": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "base_size": { "type": "integer", "enum": [35, 50, 65] },
+    "affiliations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "box_code": { "type": "string" },
+    "status": { "type": "string", "enum": ["standard", "rotated", "legacy"] },
+    "healthy": { "$ref": "#/$defs/cardSide" },
+    "injured": { "$ref": "#/$defs/cardSide" }
+  },
+  "$defs": {
+    "cardSide": {
+      "type": "object",
+      "required": ["stamina", "speed", "size", "defenses", "attacks", "superpowers"],
+      "properties": {
+        "stamina": { "type": "integer", "minimum": 1 },
+        "speed": { "type": "string", "enum": ["S", "M", "L"] },
+        "size": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "defenses": {
+          "type": "object",
+          "required": ["physical", "energy", "mystic"],
+          "properties": {
+            "physical": { "type": "integer", "minimum": 1 },
+            "energy": { "type": "integer", "minimum": 1 },
+            "mystic": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "range", "strength", "cost", "text"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string", "enum": ["physical", "energy", "mystic"] },
+              "range": { "type": "string" },
+              "strength": { "type": "integer", "minimum": 0 },
+              "cost": { "type": "integer", "minimum": 0 },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "superpowers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "cost", "text"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string", "enum": ["active", "reactive", "innate", "leadership"] },
+              "cost": { "type": ["integer", "null"] },
+              "text": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

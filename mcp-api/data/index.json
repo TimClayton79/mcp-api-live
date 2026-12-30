@@ -1,0 +1,20 @@
+{
+  "characters": [
+    {
+      "slug": "spider-man-peter-parker",
+      "name": "Spider-Man",
+      "alter_ego": "Peter Parker",
+      "threat": 4,
+      "affiliations": ["defenders", "web-warriors"],
+      "status": "standard",
+      "url": "/data/characters/spider-man-peter-parker.json"
+    }
+  ],
+  "affiliations": [
+    {
+      "slug": "web-warriors",
+      "name": "Web Warriors",
+      "url": "/data/affiliations/web-warriors.json"
+    }
+  ]
+}
